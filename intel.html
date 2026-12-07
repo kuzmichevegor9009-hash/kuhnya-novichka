@@ -1,0 +1,330 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кухня новичка — словарь и советы повару</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Georgia', serif;
+      background: #fff8f0;
+      color: #3b2a1a;
+      line-height: 1.6;
+    }
+
+    /* ===== Шапка ===== */
+    header {
+      background: linear-gradient(135deg, #e07a3f, #c85a2a);
+      color: #fff;
+      text-align: center;
+      padding: 60px 20px 50px;
+    }
+    header h1 {
+      font-size: 2.8em;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 1.2em;
+      opacity: 0.95;
+    }
+
+    /* ===== Навигация ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      background: #3b2a1a;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    nav a {
+      display: block;
+      color: #f0e0d0;
+      text-decoration: none;
+      padding: 16px 22px;
+      font-size: 1.05em;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav a:hover {
+      background: #e07a3f;
+      color: #fff;
+    }
+
+    /* ===== Основной контент ===== */
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+    section { margin-bottom: 60px; }
+
+    .intro {
+      background: #fff;
+      border-left: 6px solid #e07a3f;
+      padding: 20px 25px;
+      margin-bottom: 40px;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    h2 {
+      font-size: 1.8em;
+      color: #c85a2a;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    /* ===== Термины ===== */
+    .term {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px 25px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .term:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(224,122,63,0.25);
+    }
+    .term h3 {
+      color: #e07a3f;
+      font-size: 1.3em;
+      margin-bottom: 6px;
+    }
+    .term p { color: #5a4632; }
+
+    /* ===== Советы ===== */
+    .tips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .tip {
+      background: #fff;
+      border-radius: 12px;
+      padding: 25px 22px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border-top: 5px solid #e07a3f;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .tip:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px rgba(224,122,63,0.28);
+    }
+    .tip .icon {
+      font-size: 2.2em;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .tip h3 {
+      color: #c85a2a;
+      font-size: 1.15em;
+      margin-bottom: 8px;
+    }
+    .tip p { color: #5a4632; font-size: 0.98em; }
+
+    /* ===== Подвал ===== */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      background: #3b2a1a;
+      color: #e8d8c8;
+      font-size: 0.95em;
+    }
+
+    /* ===== Кнопка наверх ===== */
+    #toTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #e07a3f;
+      color: #fff;
+      border: none;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      font-size: 1.5em;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s, transform 0.2s, background 0.2s;
+      z-index: 200;
+    }
+    #toTop.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    #toTop:hover {
+      background: #c85a2a;
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 2em; }
+      nav a { padding: 12px 14px; font-size: 0.95em; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍳 Кухня новичка</h1>
+    <p>Словарь кулинарных терминов и советы начинающему повару</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#dictionary">Словарь</a></li>
+      <li><a href="#tips">Советы</a></li>
+      <li><a href="#about">О сайте</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="intro">
+      <p>Ты только начинаешь готовить и путаешься в словах вроде «бланшировать» и «пассеровать»? Этот сайт поможет разобраться. Всё объяснено просто и по делу.</p>
+    </div>
+
+    <!-- СЛОВАРЬ -->
+    <section id="dictionary">
+      <h2>📖 Словарь повара</h2>
+
+      <div class="term">
+        <h3>Бланшировать</h3>
+        <p>Опустить продукт в кипящую воду на 1–2 минуты, а потом сразу в холодную. Так овощи сохраняют цвет, а помидоры легко очищаются от кожицы.</p>
+      </div>
+
+      <div class="term">
+        <h3>Пассеровать</h3>
+        <p>Обжаривать овощи на медленном огне с небольшим количеством масла, пока они не станут мягкими. Лук и морковь для супа — классический пример.</p>
+      </div>
+
+      <div class="term">
+        <h3>Деглазировать</h3>
+        <p>Добавить в горячую сковороду жидкость (воду, вино, бульон), чтобы «снять» прилипшие кусочки жаркого и превратить их в соус.</p>
+      </div>
+
+      <div class="term">
+        <h3>Томбровать</h3>
+        <p>Придавать продукту (чаще всего мясу или рыбе) округлую форму, чтобы он красиво выглядел на тарелке.</p>
+      </div>
+
+      <div class="term">
+        <h3>Шпиговать</h3>
+        <p>Вставлять кусочки сала, овощей или специй внутрь мяса, чтобы оно стало сочнее и ароматнее.</p>
+      </div>
+
+      <div class="term">
+        <h3>Фламбировать</h3>
+        <p>Полить блюдо алкоголем и поджечь — так получается эффектная корочка и аромат. Делать только с взрослыми и осторожно!</p>
+      </div>
+
+      <div class="term">
+        <h3>Жаркое (томление)</h3>
+        <p>Долгое приготовление на очень слабом огне в закрытой посуде. Так мясо становится мягким, а вкус — насыщенным.</p>
+      </div>
+
+      <div class="term">
+        <h3>Кулинарный букет</h3>
+        <p>Пучок ароматных трав (лавровый лист, тимьян, петрушка), связанных вместе. Кладётся в блюдо во время готовки и вынимается перед подачей.</p>
+      </div>
+
+      <div class="term">
+        <h3>Редуцировать</h3>
+        <p>Уваривать жидкость (соус, бульон) на огне, чтобы она стала гуще и концентрированнее по вкусу.</p>
+      </div>
+
+      <div class="term">
+        <h3>Эмульсия</h3>
+        <p>Смесь двух несмешивающихся жидкостей, например масла и воды. Майонез — классическая эмульсия.</p>
+      </div>
+
+    </section>
+
+    <!-- СОВЕТЫ -->
+    <section id="tips">
+      <h2>💡 Советы новичкам</h2>
+      <div class="tips">
+
+        <div class="tip">
+          <span class="icon">🧂</span>
+          <h3>Не пересолить</h3>
+          <p>Соли понемногу в конце готовки. Если пересолил — добавь картофелину или немного воды/сливок.</p>
+        </div>
+
+        <div class="tip">
+          <span class="icon">🔪</span>
+          <h3>Держи нож правильно</h3>
+          <p>Большой палец и указательный — на лезвии у рукояти, остальные обхватывают ручку. Так контроль лучше и реже режешься.</p>
+        </div>
+
+        <div class="tip">
+          <span class="icon">🔥</span>
+          <h3>Разогревай сковороду</h3>
+          <p>Ставь сковороду на огонь заранее, до масла и продуктов. Тогда еда не прилипнет и получится корочка.</p>
+        </div>
+
+        <div class="tip">
+          <span class="icon">🥕</span>
+          <h3>Готовь заранее</h3>
+          <p>Нарежь овощи и отмерь специи до включения плиты. Так не будешь паниковать в процессе.</p>
+        </div>
+
+        <div class="tip">
+          <span class="icon">⏲️</span>
+          <h3>Читай рецепт до конца</h3>
+          <p>Перед готовкой прочитай весь рецепт — узнаешь, что понадобится и сколько времени займёт.</p>
+        </div>
+
+        <div class="tip">
+          <span class="icon">🧽</span>
+          <h3>Мой по ходу дела</h3>
+          <p>Убирай посуду, пока готовишь — потом будет легче. Кухня не превратится в поле боя.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- О САЙТЕ -->
+    <section id="about">
+      <h2>👋 О сайте</h2>
+      <div class="intro" style="border-left-color: #c85a2a;">
+        <p>«Кухня новичка» — это учебный проект. Здесь собраны базовые термины и советы, которые помогут тебе чувствовать себя увереннее на кухне. Готовь, пробуй, ошибайся — и всё получится!</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© Кухня новичка — первый шаг к поварскому мастерству</p>
+  </footer>
+
+  <button id="toTop" title="Наверх">↑</button>
+
+  <script>
+    const toTop = document.getElementById('toTop');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        toTop.classList.add('show');
+      } else {
+        toTop.classList.remove('show');
+      }
+    });
+
+    toTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+</body>
+</html>
